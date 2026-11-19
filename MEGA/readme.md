@@ -119,7 +119,7 @@ Connection
 
 Manual Control
 
-- **Desired µL**: Set unit size per delivery (1-500 µL recommended)
+- **Desired $µl$**: Set unit size per delivery (1-500 $µl$ recommended)
 - **Trigger Count**: Shows number of triggers received
 - **Plunger Positions**: Real-time position display with progress bars
 - **Set Position**: Manually set pump position and direction
@@ -128,7 +128,7 @@ Statistics
 
 - **Triggers**: Number of times pump was triggered
 - **Total Units**: Sum of all delivery amounts
-- **Delivered µL**: Actual volume per unit (based on desired µL)
+- **Delivered µL**: Actual volume per unit (based on desired $µl$)
 - **Total µL**: Cumulative delivered volume
 
 Simulation Mode

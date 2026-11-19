@@ -338,9 +338,109 @@ class PumpMonitorGUI:
             self.stop_reading = False
             self.reading_thread = threading.Thread(target=self.read_serial, daemon=True)
             self.reading_thread.start()
+
+            # Ask the operator to verify physical pump positions
+            self.show_position_verification_dialog()
             
         except Exception as e:
             messagebox.showerror("Connection Error", str(e))
+
+    def show_position_verification_dialog(self):
+        """Modal popup: operator verifies pump positions, editing them if needed, then continues."""
+        dialog = tk.Toplevel(self.root)
+        dialog.title("Verify Pump Positions")
+        dialog.transient(self.root)
+        dialog.resizable(False, False)
+
+        pump_colors = {1: "blue", 2: "green", 3: "purple"}
+        position_vars = {}
+
+        def refresh_positions():
+            for p in [1, 2, 3]:
+                stats = self.pump_stats[p]
+                direction_text = "Forward" if stats["direction"] == 1 else "Reverse"
+                position_vars[p].set(f"{stats['position_mm']:.2f} mm ({direction_text})")
+
+        def close_dialog():
+            try:
+                dialog.grab_release()
+            except tk.TclError:
+                pass
+            dialog.destroy()
+
+        def confirm():
+            self.log_message("Operator confirmed pump positions match GUI", "system")
+            close_dialog()
+
+        def dismissed():
+            # Window X button: continue without confirmation, keep the connection open
+            self.log_message("Pump position verification was skipped", "error")
+            close_dialog()
+
+        def edit_position(pump_num):
+            # Open the Set Position dialog and wait for it to close
+            edit_dialog = self.set_position_dialog(pump_num)
+            edit_dialog.wait_window()
+            # The child dialog released the grab when it closed, so take it back
+            try:
+                dialog.grab_set()
+                dialog.focus_force()
+            except tk.TclError:
+                pass
+            refresh_positions()
+
+        dialog.protocol("WM_DELETE_WINDOW", dismissed)
+
+        frame = ttk.Frame(dialog, padding=15)
+        frame.pack(fill="both", expand=True)
+
+        ttk.Label(frame, text="Connection established", font=self.font_large).pack(anchor="w")
+        ttk.Label(
+            frame,
+            text=("Check the physical position of each plunger. If a plunger does not match "
+                "the GUI, click Edit to correct the GUI value. When all positions match, "
+                "click Continue."),
+            wraplength=500,
+            justify="left",
+        ).pack(anchor="w", pady=(5, 10))
+
+        for pump_num in [1, 2, 3]:
+            row = ttk.Frame(frame)
+            row.pack(fill="x", pady=3)
+
+            ttk.Label(row, text=f"Pump {pump_num}:", foreground=pump_colors[pump_num],
+                    font=self.font_normal, width=10).pack(side="left")
+
+            position_vars[pump_num] = tk.StringVar()
+            ttk.Label(row, textvariable=position_vars[pump_num],
+                    font=self.font_normal).pack(side="left", padx=5)
+
+            ttk.Button(row, text="Edit",
+                    command=lambda p=pump_num: edit_position(p)).pack(side="right", padx=5)
+
+        btn_frame = ttk.Frame(frame)
+        btn_frame.pack(fill="x", pady=(15, 0))
+        ttk.Button(btn_frame, text="Continue", command=confirm).pack(side="right", padx=5)
+
+        refresh_positions()
+
+        # Center over the main window
+        dialog.update_idletasks()
+        x = self.root.winfo_x() + (self.root.winfo_width() // 2) - (dialog.winfo_width() // 2)
+        y = self.root.winfo_y() + (self.root.winfo_height() // 2) - (dialog.winfo_height() // 2)
+        dialog.geometry(f"+{x}+{y}")
+        return dialog
+    
+        # Make the dialog modal once it is visible
+        dialog.after(50, lambda: self._grab_dialog(dialog))
+
+    def _grab_dialog(self, dialog):
+        """Grab input once the dialog is viewable (grab_set fails on unviewable windows)."""
+        try:
+            dialog.grab_set()
+            dialog.focus_force()
+        except tk.TclError:
+            dialog.after(50, lambda: self._grab_dialog(dialog))
 
     def read_serial(self):
         """Read serial data from Arduino in separate thread"""

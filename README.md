@@ -20,14 +20,14 @@ A Python GUI application for monitoring and logging Arduino-controlled syringe p
 
 Description| ML | MEGA | 
 | --- | --- | --- |
-Amount bit 0 | Dev1 PO.0 | D2
-Amount bit 1 | Dev1 PO.1 | D3
-Amount bit 2 | Dev1 PO.2 | D4
-Amount bit 3 | Dev1 PO.3 | D5
-Reserved  | Dev1 PO.4 | D6
-Pump bit 0 | Dev1 PO.5 | D7
-Pump bit 1 | Dev1 PO.6 | D8
-Trigger bit | Dev1 PO.7 | D9
+Amount bit 0 | Dev1 P0.0 | D2
+Amount bit 1 | Dev1 P0.1 | D3
+Amount bit 2 | Dev1 P0.2 | D4
+Amount bit 3 | Dev1 P0.3 | D5
+Reserved  | Dev1 P0.4 | D6
+Pump bit 0 | Dev1 P0.5 | D7
+Pump bit 1 | Dev1 P0.6 | D8
+Trigger bit | Dev1 P0.7 | D9
 
 * conventions the same for the TDT rig except Dev 1, `**P2.0-7**` are used for output to the MEGA
 

@@ -1,0 +1,6 @@
+[2026-11-19 15:40:57] Connected to COM1 at 115200 baud
+[2026-11-19 15:41:00] Pump 1: Synced unit size to 50.000 uL
+[2026-11-19 15:41:00] Pump 2: Synced unit size to 22.000 uL
+[2026-11-19 15:41:01] Pump 3: Synced unit size to 75.000 uL
+[2026-11-19 15:41:10] Disconnected
+
