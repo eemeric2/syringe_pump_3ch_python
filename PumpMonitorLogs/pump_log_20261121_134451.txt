@@ -1,0 +1,15 @@
+[2026-11-21 13:44:51] Connected to COM4 at 115200 baud
+[2026-11-21 13:44:54] Pump 1: Synced unit size to 50.000 uL
+[2026-11-21 13:44:54] Pump 2: Synced unit size to 22.000 uL
+[2026-11-21 13:44:54] Pump 3: Synced unit size to 75.000 uL
+[2026-11-21 13:44:54] Arduino: 3-Channel Syringe Pump Controller Started
+[2026-11-21 13:44:54] Arduino: Initialization complete. Ready for triggers.
+[2026-11-21 13:44:54] Pump 1: Unit size set to 50.0 uL
+[2026-11-21 13:44:54] Pump 2: Unit size set to 22.0 uL
+[2026-11-21 13:44:54] Pump 3: Unit size set to 75.0 uL
+[2026-11-21 13:45:00] Operator confirmed pump positions match GUI
+[2026-11-21 13:45:18] Complete: Pump 1 delivered 50.0 uL at 0.303 mm (F)
+[2026-11-21 13:51:26] Complete: Pump 2 delivered 22.0 uL at 0.133 mm (F)
+[2026-11-21 13:51:31] Complete: Pump 3 delivered 75.0 uL at 0.455 mm (F)
+[2026-11-21 13:56:30] Disconnected
+

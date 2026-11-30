@@ -1,0 +1,230 @@
+[2026-11-30 12:00:02] Connected to COM4 at 115200 baud
+[2026-11-30 12:00:04] Pump 1: Synced unit size to 50.000 uL
+[2026-11-30 12:00:05] Pump 2: Synced unit size to 22.000 uL
+[2026-11-30 12:00:05] Pump 3: Synced unit size to 75.000 uL
+[2026-11-30 12:00:05] Arduino: 3-Channel Syringe Pump Controller Started
+[2026-11-30 12:00:05] Arduino: Initialization complete. Ready for triggers.
+[2026-11-30 12:00:05] Pump 1: Unit size set to 50.0 uL
+[2026-11-30 12:00:05] Pump 2: Unit size set to 22.0 uL
+[2026-11-30 12:00:05] Pump 3: Unit size set to 75.0 uL
+[2026-11-30 12:00:09] Operator confirmed pump positions match GUI
+[2026-11-30 12:00:21] Manual reward command sent for Pump 1
+[2026-11-30 12:00:21] Complete: Pump 1 delivered 50.0 uL at 0.303 mm (F)
+[2026-11-30 12:00:23] Manual reward command sent for Pump 2
+[2026-11-30 12:00:23] Complete: Pump 2 delivered 22.0 uL at 0.133 mm (F)
+[2026-11-30 12:00:29] Manual reward command sent for Pump 3
+[2026-11-30 12:00:29] Complete: Pump 3 delivered 75.0 uL at 0.455 mm (F)
+[2026-11-30 12:00:37] Simulation mode enabled
+[2026-11-30 12:00:37] [SIMULATED] Pump 3, Magnitude 14
+[2026-11-30 12:00:37] Trigger: Pump 3, Magnitude 14
+[2026-11-30 12:00:37] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 14
+[2026-11-30 12:00:37] Trigger: Pump 3, Magnitude 14, Volume 1050.0 uL
+[2026-11-30 12:00:39] [SIMULATED] Pump 1, Magnitude 8
+[2026-11-30 12:00:39] Trigger: Pump 1, Magnitude 8
+[2026-11-30 12:00:40] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 8
+[2026-11-30 12:00:40] Complete: Pump 3 delivered 1050.0 uL at 6.818 mm (F)
+[2026-11-30 12:00:40] Trigger: Pump 1, Magnitude 8, Volume 400.0 uL
+[2026-11-30 12:00:41] Complete: Pump 1 delivered 400.0 uL at 2.727 mm (F)
+[2026-11-30 12:00:42] [SIMULATED] Pump 3, Magnitude 8
+[2026-11-30 12:00:42] Trigger: Pump 3, Magnitude 8
+[2026-11-30 12:00:42] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 8
+[2026-11-30 12:00:42] Trigger: Pump 3, Magnitude 8, Volume 600.0 uL
+[2026-11-30 12:00:43] Complete: Pump 3 delivered 600.0 uL at 10.455 mm (F)
+[2026-11-30 12:00:44] [SIMULATED] Pump 3, Magnitude 12
+[2026-11-30 12:00:44] Trigger: Pump 3, Magnitude 12
+[2026-11-30 12:00:44] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 12
+[2026-11-30 12:00:44] Trigger: Pump 3, Magnitude 12, Volume 900.0 uL
+[2026-11-30 12:00:46] [SIMULATED] Pump 3, Magnitude 14
+[2026-11-30 12:00:46] Trigger: Pump 3, Magnitude 14
+[2026-11-30 12:00:46] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 14
+[2026-11-30 12:00:46] Complete: Pump 3 delivered 900.0 uL at 15.909 mm (F)
+[2026-11-30 12:00:46] Trigger: Pump 3, Magnitude 14, Volume 1050.0 uL
+[2026-11-30 12:00:48] [SIMULATED] Pump 1, Magnitude 14
+[2026-11-30 12:00:48] Trigger: Pump 1, Magnitude 14
+[2026-11-30 12:00:48] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 14
+[2026-11-30 12:00:48] Complete: Pump 3 delivered 1050.0 uL at 22.273 mm (F)
+[2026-11-30 12:00:48] Trigger: Pump 1, Magnitude 14, Volume 700.0 uL
+[2026-11-30 12:00:50] Complete: Pump 1 delivered 700.0 uL at 6.97 mm (F)
+[2026-11-30 12:00:50] [SIMULATED] Pump 1, Magnitude 4
+[2026-11-30 12:00:50] Trigger: Pump 1, Magnitude 4
+[2026-11-30 12:00:50] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 4
+[2026-11-30 12:00:50] Trigger: Pump 1, Magnitude 4, Volume 200.0 uL
+[2026-11-30 12:00:51] Complete: Pump 1 delivered 200.0 uL at 8.182 mm (F)
+[2026-11-30 12:00:52] [SIMULATED] Pump 2, Magnitude 7
+[2026-11-30 12:00:52] Trigger: Pump 2, Magnitude 7
+[2026-11-30 12:00:53] [SIMULATION] Sent trigger to Arduino: Pump 2, Magnitude 7
+[2026-11-30 12:00:52] Trigger: Pump 2, Magnitude 7, Volume 154.0 uL
+[2026-11-30 12:00:53] Complete: Pump 2 delivered 154.0 uL at 1.067 mm (F)
+[2026-11-30 12:00:55] [SIMULATED] Pump 3, Magnitude 14
+[2026-11-30 12:00:55] Trigger: Pump 3, Magnitude 14
+[2026-11-30 12:00:55] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 14
+[2026-11-30 12:00:55] Trigger: Pump 3, Magnitude 14, Volume 1050.0 uL
+[2026-11-30 12:00:57] [SIMULATED] Pump 3, Magnitude 8
+[2026-11-30 12:00:57] Trigger: Pump 3, Magnitude 8
+[2026-11-30 12:00:57] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 8
+[2026-11-30 12:00:57] Complete: Pump 3 delivered 1050.0 uL at 28.636 mm (F)
+[2026-11-30 12:00:57] Trigger: Pump 3, Magnitude 8, Volume 600.0 uL
+[2026-11-30 12:00:59] Complete: Pump 3 delivered 600.0 uL at 32.273 mm (F)
+[2026-11-30 12:00:59] [SIMULATED] Pump 1, Magnitude 10
+[2026-11-30 12:00:59] Trigger: Pump 1, Magnitude 10
+[2026-11-30 12:00:59] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 10
+[2026-11-30 12:00:59] Trigger: Pump 1, Magnitude 10, Volume 500.0 uL
+[2026-11-30 12:00:59] Simulation mode disabled
+[2026-11-30 12:01:00] Complete: Pump 1 delivered 500.0 uL at 11.212 mm (F)
+[2026-11-30 12:01:06] Pump 1: Position set to 20.00 mm (Forward)
+[2026-11-30 12:01:06] Pump 1: Position set to 20.000 mm
+[2026-11-30 12:01:06] Pump 1: Direction set to f
+[2026-11-30 12:01:11] Pump 2: Position set to 20.00 mm (Forward)
+[2026-11-30 12:01:11] Pump 2: Position set to 20.000 mm
+[2026-11-30 12:01:11] Pump 2: Direction set to f
+[2026-11-30 12:01:15] Pump 3: Position set to 20.00 mm (Forward)
+[2026-11-30 12:01:15] Pump 3: Position set to 20.000 mm
+[2026-11-30 12:01:15] Pump 3: Direction set to f
+[2026-11-30 12:01:25] Pump 3: Sent unit size update to Arduino: 50.000 uL
+[2026-11-30 12:01:25] Pump 3: Desired unit size updated to 50.000 uL
+[2026-11-30 12:01:25] Pump 3: Unit size set to 50.0 uL
+[2026-11-30 12:01:28] Pump 2: Sent unit size update to Arduino: 50.000 uL
+[2026-11-30 12:01:28] Pump 2: Desired unit size updated to 50.000 uL
+[2026-11-30 12:01:28] Pump 2: Unit size set to 50.0 uL
+[2026-11-30 12:01:30] Pump 1: Sent unit size update to Arduino: 50.000 uL
+[2026-11-30 12:01:30] Pump 1: Desired unit size updated to 50.000 uL
+[2026-11-30 12:01:30] Pump 1: Unit size set to 50.0 uL
+[2026-11-30 12:01:34] Simulation mode enabled
+[2026-11-30 12:01:34] [SIMULATED] Pump 2, Magnitude 5
+[2026-11-30 12:01:34] Trigger: Pump 2, Magnitude 5
+[2026-11-30 12:01:34] [SIMULATION] Sent trigger to Arduino: Pump 2, Magnitude 5
+[2026-11-30 12:01:34] Trigger: Pump 2, Magnitude 5, Volume 250.0 uL
+[2026-11-30 12:01:34] Complete: Pump 2 delivered 250.0 uL at 21.515 mm (F)
+[2026-11-30 12:01:36] [SIMULATED] Pump 1, Magnitude 16
+[2026-11-30 12:01:36] Trigger: Pump 1, Magnitude 16
+[2026-11-30 12:01:36] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 16
+[2026-11-30 12:01:36] Trigger: Pump 1, Magnitude 16, Volume 800.0 uL
+[2026-11-30 12:01:38] Complete: Pump 1 delivered 800.0 uL at 24.848 mm (F)
+[2026-11-30 12:01:38] [SIMULATED] Pump 1, Magnitude 8
+[2026-11-30 12:01:38] Trigger: Pump 1, Magnitude 8
+[2026-11-30 12:01:38] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 8
+[2026-11-30 12:01:38] Trigger: Pump 1, Magnitude 8, Volume 400.0 uL
+[2026-11-30 12:01:39] Complete: Pump 1 delivered 400.0 uL at 27.273 mm (F)
+[2026-11-30 12:01:40] [SIMULATED] Pump 1, Magnitude 10
+[2026-11-30 12:01:40] Trigger: Pump 1, Magnitude 10
+[2026-11-30 12:01:40] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 10
+[2026-11-30 12:01:40] Trigger: Pump 1, Magnitude 10, Volume 500.0 uL
+[2026-11-30 12:01:41] Complete: Pump 1 delivered 500.0 uL at 30.303 mm (F)
+[2026-11-30 12:01:42] [SIMULATED] Pump 3, Magnitude 16
+[2026-11-30 12:01:42] Trigger: Pump 3, Magnitude 16
+[2026-11-30 12:01:43] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 16
+[2026-11-30 12:01:42] Trigger: Pump 3, Magnitude 16, Volume 800.0 uL
+[2026-11-30 12:01:44] Complete: Pump 3 delivered 800.0 uL at 24.848 mm (F)
+[2026-11-30 12:01:45] [SIMULATED] Pump 3, Magnitude 16
+[2026-11-30 12:01:45] Trigger: Pump 3, Magnitude 16
+[2026-11-30 12:01:45] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 16
+[2026-11-30 12:01:45] Trigger: Pump 3, Magnitude 16, Volume 800.0 uL
+[2026-11-30 12:01:47] Complete: Pump 3 delivered 800.0 uL at 29.697 mm (F)
+[2026-11-30 12:01:47] [SIMULATED] Pump 1, Magnitude 14
+[2026-11-30 12:01:47] Trigger: Pump 1, Magnitude 14
+[2026-11-30 12:01:47] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 14
+[2026-11-30 12:01:47] Trigger: Pump 1, Magnitude 14, Volume 700.0 uL
+[2026-11-30 12:01:48] Complete: Pump 1 delivered 700.0 uL at 34.545 mm (F)
+[2026-11-30 12:01:49] [SIMULATED] Pump 1, Magnitude 10
+[2026-11-30 12:01:49] Trigger: Pump 1, Magnitude 10
+[2026-11-30 12:01:49] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 10
+[2026-11-30 12:01:49] Trigger: Pump 1, Magnitude 10, Volume 500.0 uL
+[2026-11-30 12:01:50] Complete: Pump 1 delivered 500.0 uL at 37.576 mm (F)
+[2026-11-30 12:01:51] [SIMULATED] Pump 3, Magnitude 6
+[2026-11-30 12:01:51] Trigger: Pump 3, Magnitude 6
+[2026-11-30 12:01:51] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 6
+[2026-11-30 12:01:51] Trigger: Pump 3, Magnitude 6, Volume 300.0 uL
+[2026-11-30 12:01:52] Complete: Pump 3 delivered 300.0 uL at 31.515 mm (F)
+[2026-11-30 12:01:53] [SIMULATED] Pump 3, Magnitude 8
+[2026-11-30 12:01:53] Trigger: Pump 3, Magnitude 8
+[2026-11-30 12:01:53] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 8
+[2026-11-30 12:01:53] Trigger: Pump 3, Magnitude 8, Volume 400.0 uL
+[2026-11-30 12:01:54] Complete: Pump 3 delivered 400.0 uL at 33.939 mm (F)
+[2026-11-30 12:01:55] [SIMULATED] Pump 2, Magnitude 9
+[2026-11-30 12:01:55] Trigger: Pump 2, Magnitude 9
+[2026-11-30 12:01:55] [SIMULATION] Sent trigger to Arduino: Pump 2, Magnitude 9
+[2026-11-30 12:01:55] Trigger: Pump 2, Magnitude 9, Volume 450.0 uL
+[2026-11-30 12:01:57] Complete: Pump 2 delivered 450.0 uL at 24.242 mm (F)
+[2026-11-30 12:01:58] [SIMULATED] Pump 3, Magnitude 10
+[2026-11-30 12:01:58] Trigger: Pump 3, Magnitude 10
+[2026-11-30 12:01:58] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 10
+[2026-11-30 12:01:58] Trigger: Pump 3, Magnitude 10, Volume 500.0 uL
+[2026-11-30 12:01:59] Complete: Pump 3 delivered 500.0 uL at 36.97 mm (F)
+[2026-11-30 12:02:00] [SIMULATED] Pump 3, Magnitude 10
+[2026-11-30 12:02:00] Trigger: Pump 3, Magnitude 10
+[2026-11-30 12:02:00] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 10
+[2026-11-30 12:02:00] Trigger: Pump 3, Magnitude 10, Volume 500.0 uL
+[2026-11-30 12:02:01] Complete: Pump 3 delivered 500.0 uL at 40.0 mm (F)
+[2026-11-30 12:02:02] [SIMULATED] Pump 3, Magnitude 8
+[2026-11-30 12:02:02] Trigger: Pump 3, Magnitude 8
+[2026-11-30 12:02:02] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 8
+[2026-11-30 12:02:02] Trigger: Pump 3, Magnitude 8, Volume 400.0 uL
+[2026-11-30 12:02:03] Complete: Pump 3 delivered 400.0 uL at 37.576 mm (R)
+[2026-11-30 12:02:04] [SIMULATED] Pump 1, Magnitude 6
+[2026-11-30 12:02:04] Trigger: Pump 1, Magnitude 6
+[2026-11-30 12:02:04] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 6
+[2026-11-30 12:02:04] Trigger: Pump 1, Magnitude 6, Volume 300.0 uL
+[2026-11-30 12:02:05] Complete: Pump 1 delivered 300.0 uL at 39.394 mm (F)
+[2026-11-30 12:02:06] [SIMULATED] Pump 1, Magnitude 16
+[2026-11-30 12:02:06] Trigger: Pump 1, Magnitude 16
+[2026-11-30 12:02:06] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 16
+[2026-11-30 12:02:06] Trigger: Pump 1, Magnitude 16, Volume 800.0 uL
+[2026-11-30 12:02:08] Complete: Pump 1 delivered 800.0 uL at 35.152 mm (R)
+[2026-11-30 12:02:08] [SIMULATED] Pump 3, Magnitude 14
+[2026-11-30 12:02:08] Trigger: Pump 3, Magnitude 14
+[2026-11-30 12:02:08] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 14
+[2026-11-30 12:02:08] Trigger: Pump 3, Magnitude 14, Volume 700.0 uL
+[2026-11-30 12:02:10] Complete: Pump 3 delivered 700.0 uL at 33.333 mm (R)
+[2026-11-30 12:02:10] [SIMULATED] Pump 3, Magnitude 16
+[2026-11-30 12:02:10] Trigger: Pump 3, Magnitude 16
+[2026-11-30 12:02:11] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 16
+[2026-11-30 12:02:11] Trigger: Pump 3, Magnitude 16, Volume 800.0 uL
+[2026-11-30 12:02:12] Complete: Pump 3 delivered 800.0 uL at 28.485 mm (R)
+[2026-11-30 12:02:13] [SIMULATED] Pump 1, Magnitude 14
+[2026-11-30 12:02:13] Trigger: Pump 1, Magnitude 14
+[2026-11-30 12:02:13] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 14
+[2026-11-30 12:02:13] Trigger: Pump 1, Magnitude 14, Volume 700.0 uL
+[2026-11-30 12:02:14] Complete: Pump 1 delivered 700.0 uL at 30.909 mm (R)
+[2026-11-30 12:02:15] [SIMULATED] Pump 3, Magnitude 10
+[2026-11-30 12:02:15] Trigger: Pump 3, Magnitude 10
+[2026-11-30 12:02:15] [SIMULATION] Sent trigger to Arduino: Pump 3, Magnitude 10
+[2026-11-30 12:02:15] Trigger: Pump 3, Magnitude 10, Volume 500.0 uL
+[2026-11-30 12:02:16] Complete: Pump 3 delivered 500.0 uL at 25.455 mm (R)
+[2026-11-30 12:02:17] [SIMULATED] Pump 1, Magnitude 4
+[2026-11-30 12:02:17] Trigger: Pump 1, Magnitude 4
+[2026-11-30 12:02:17] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 4
+[2026-11-30 12:02:17] Trigger: Pump 1, Magnitude 4, Volume 200.0 uL
+[2026-11-30 12:02:18] Complete: Pump 1 delivered 200.0 uL at 29.697 mm (R)
+[2026-11-30 12:02:19] [SIMULATED] Pump 2, Magnitude 11
+[2026-11-30 12:02:19] Trigger: Pump 2, Magnitude 11
+[2026-11-30 12:02:19] [SIMULATION] Sent trigger to Arduino: Pump 2, Magnitude 11
+[2026-11-30 12:02:19] Trigger: Pump 2, Magnitude 11, Volume 550.0 uL
+[2026-11-30 12:02:21] Complete: Pump 2 delivered 550.0 uL at 27.576 mm (F)
+[2026-11-30 12:02:21] [SIMULATED] Pump 1, Magnitude 16
+[2026-11-30 12:02:21] Trigger: Pump 1, Magnitude 16
+[2026-11-30 12:02:21] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 16
+[2026-11-30 12:02:21] Trigger: Pump 1, Magnitude 16, Volume 800.0 uL
+[2026-11-30 12:02:23] Complete: Pump 1 delivered 800.0 uL at 24.848 mm (R)
+[2026-11-30 12:02:23] [SIMULATED] Pump 1, Magnitude 4
+[2026-11-30 12:02:23] Trigger: Pump 1, Magnitude 4
+[2026-11-30 12:02:24] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 4
+[2026-11-30 12:02:24] Trigger: Pump 1, Magnitude 4, Volume 200.0 uL
+[2026-11-30 12:02:24] Complete: Pump 1 delivered 200.0 uL at 23.636 mm (R)
+[2026-11-30 12:02:26] [SIMULATED] Pump 1, Magnitude 14
+[2026-11-30 12:02:26] Trigger: Pump 1, Magnitude 14
+[2026-11-30 12:02:26] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 14
+[2026-11-30 12:02:26] Trigger: Pump 1, Magnitude 14, Volume 700.0 uL
+[2026-11-30 12:02:27] Complete: Pump 1 delivered 700.0 uL at 19.394 mm (R)
+[2026-11-30 12:02:28] [SIMULATED] Pump 1, Magnitude 12
+[2026-11-30 12:02:28] Trigger: Pump 1, Magnitude 12
+[2026-11-30 12:02:28] [SIMULATION] Sent trigger to Arduino: Pump 1, Magnitude 12
+[2026-11-30 12:02:28] Trigger: Pump 1, Magnitude 12, Volume 600.0 uL
+[2026-11-30 12:02:29] Complete: Pump 1 delivered 600.0 uL at 15.758 mm (R)
+[2026-11-30 12:02:30] [SIMULATED] Pump 2, Magnitude 1
+[2026-11-30 12:02:30] Trigger: Pump 2, Magnitude 1
+[2026-11-30 12:02:30] [SIMULATION] Sent trigger to Arduino: Pump 2, Magnitude 1
+[2026-11-30 12:02:30] Trigger: Pump 2, Magnitude 1, Volume 50.0 uL
+[2026-11-30 12:02:30] Complete: Pump 2 delivered 50.0 uL at 27.879 mm (F)
+[2026-11-30 12:02:32] Simulation mode disabled
+[2026-11-30 12:02:34] Disconnected
+

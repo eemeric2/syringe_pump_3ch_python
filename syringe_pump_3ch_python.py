@@ -297,8 +297,7 @@ class PumpMonitorGUI:
         # Configure grid weights
         self.root.columnconfigure(0, weight=1)
         self.root.rowconfigure(5, weight=1)
-        
-
+ 
     def refresh_ports(self):
         ports = [port.device for port in serial.tools.list_ports.comports()]
         self.port_combo['values'] = ports
@@ -1041,15 +1040,17 @@ class PumpMonitorGUI:
     def manual_reward(self, pump_num):
         """Manually trigger one unit delivery for specified pump"""
         if not self.serial_connection or not self.serial_connection.is_open:
-            self.log_text.insert("❌ Not connected to Arduino", "error")
+            self.log_message("Not connected to Arduino", "error")
             return
         
         try:
             command = f"!ManualReward {pump_num}\r\n"
             self.serial_connection.write(command.encode())
-            self.log_text.insert(f"▶ Manual reward triggered for Pump {pump_num}", "info")
-        except Exception as e:
-            self.log_text.insert(f"❌ Error: {str(e)}", "error")
+        except (serial.SerialException, OSError) as e:
+            self.log_message(f"Error sending manual reward: {e}", "error")
+            return
+
+        self.log_message(f"Manual reward command sent for Pump {pump_num}", "system")
             
 if __name__ == "__main__":
     root = tk.Tk()
