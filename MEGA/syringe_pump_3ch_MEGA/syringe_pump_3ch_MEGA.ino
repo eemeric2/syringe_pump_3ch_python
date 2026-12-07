@@ -44,6 +44,9 @@
     - Pump 3: EN=51, STEP=52, DIR=53
     - LED: Pin 13 (built-in)
   
+    THE HARDWARE ON BOTH RIGS ARE SET TO 320 PULSES PER MM (DEFAULT)
+    TOTAL_VOLUME_UL is set to 7000 µL (7 mL). IF YOU CHANGE THE SYRINGES YOU MUST
+    RECALIBRATE THE 
   ============================================================================
 */
 
@@ -106,8 +109,10 @@ const int LED_PIN = LED_BUILTIN;
 
 // Mechanical parameters
 const float TOTAL_TRAVEL_MM = 40.0;
-const float TOTAL_VOLUME_UL = 6600.0; // 6.6 mL
-// 200 full steps/revolution
+
+
+// values for the plexon rig
+const float TOTAL_VOLUME_UL = 7000.0; // 6.6 mL
 // stepper motor driver hardware configured for half-steps -> 400 steps/revolution 
 // Calibration: 400 steps/rev ÷ 1.25mm pitch = 320 pulses/mm 
 const unsigned long DEFAULT_PULSES_PER_MM = 320;

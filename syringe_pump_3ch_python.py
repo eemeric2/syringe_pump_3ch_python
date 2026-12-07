@@ -21,27 +21,36 @@ class PumpMonitorGUI:
         # Get screen dimensions
         screen_width = self.root.winfo_screenwidth()
         screen_height = self.root.winfo_screenheight()
-        
-        # Scale GUI to 90% of screen size
-        window_width = int(screen_width * 0.9)
-        window_height = int(screen_height * 0.9)
-        
-        self.root.geometry(f"{window_width}x{window_height}")
-        
-        # Calculate font sizes based on screen resolution
-        if screen_width < 1024:  # Small display (10" Pi)
-            self.font_large = ("Arial", 9, "bold")
-            self.font_normal = ("Arial", 8)
-            self.font_small = ("Arial", 7)
-        else:  # Large display (42" Windows)
+        self.screen_width = screen_width
+        self.screen_height = screen_height
+
+        # Decide on HEIGHT, not width
+        self.compact = screen_height < 800
+
+        if self.compact:
+            self.font_large = ("Arial", 10, "bold")
+            self.font_normal = ("Arial", 9)
+            self.font_small = ("Arial", 8)
+            self.pad = 3
+            self.bar_length = 150
+            self.log_width, self.log_height = 30, 8
+
+            # Shrink default ttk fonts (buttons, labels without an explicit font)
+            import tkinter.font as tkfont
+            tkfont.nametofont("TkDefaultFont").configure(size=9)
+
+            # Fullscreen reclaims the title bar and taskbar space
+            self.root.attributes("-fullscreen", True)
+            self.root.bind("<Escape>", lambda e: self.root.attributes("-fullscreen", False))
+        else:
             self.font_large = ("Arial", 14, "bold")
             self.font_normal = ("Arial", 11)
             self.font_small = ("Arial", 9)
-        
-        # Store for use in create_widgets()
-        self.screen_width = screen_width
-        self.screen_height = screen_height
-        
+            self.pad = 10
+            self.bar_length = 300
+            self.log_width, self.log_height = 40, 30
+            self.root.geometry(f"{int(screen_width * 0.9)}x{int(screen_height * 0.9)}")
+
         # Constants
         self.MM_PER_STEP = 0.04
         self.ML_PER_MM = 0.20
@@ -103,6 +112,16 @@ class PumpMonitorGUI:
         self.root.protocol("WM_DELETE_WINDOW", self.on_closing)
     
     def create_widgets(self):
+        p = self.pad
+
+        # Bottom bar FIRST so it can never be clipped
+        button_frame = ttk.Frame(self.root)
+        button_frame.pack(side="bottom", fill="x", padx=p, pady=p)
+        ttk.Button(button_frame, text="Reset Stats", command=self.reset_stats).pack(side=tk.LEFT, padx=5)
+        ttk.Button(button_frame, text="Export CSV", command=self.export_csv).pack(side=tk.LEFT, padx=5)
+        ttk.Button(button_frame, text="Clear Log", command=self.clear_log).pack(side=tk.LEFT, padx=5)
+        ttk.Button(button_frame, text="Test Direction Pin", command=self.test_direction_pin).pack(side=tk.LEFT, padx=5)
+
         # Main container with two sections (use grid for main layout)
         main_container = ttk.Frame(self.root)
         main_container.pack(fill="both", expand=True, padx=5, pady=5)
@@ -252,15 +271,6 @@ class PumpMonitorGUI:
         
         self.update_position_displays()
         
-        # Control buttons frame
-        button_frame = ttk.Frame(self.root)
-        button_frame.pack(fill="x", padx=10, pady=5)
-        
-        ttk.Button(button_frame, text="Reset Stats", command=self.reset_stats).pack(side=tk.LEFT, padx=5)
-        ttk.Button(button_frame, text="Export CSV", command=self.export_csv).pack(side=tk.LEFT, padx=5)
-        ttk.Button(button_frame, text="Clear Log", command=self.clear_log).pack(side=tk.LEFT, padx=5)
-        ttk.Button(button_frame, text="Test Direction Pin", command=self.test_direction_pin).pack(side=tk.LEFT, padx=5)
-
         # Activity log with responsive height
         # log_frame = ttk.LabelFrame(self.root, text="Activity Log", padding=10)
         # log_frame.grid(row=5, column=0, columnspan=2, sticky=(tk.W, tk.E, tk.N, tk.S), padx=10, pady=5)
