@@ -52,9 +52,14 @@ class PumpMonitorGUI:
             self.root.geometry(f"{int(screen_width * 0.9)}x{int(screen_height * 0.9)}")
 
         # Constants
-        self.MM_PER_STEP = 0.04
-        self.ML_PER_MM = 0.20
-        self.UL_PER_STEP = 8.0
+        # Conversion constants for the pump
+        # 7 ml dispensed for 40 mm of travel
+        # 7 ml / 40 mm = 0.175 ml/mm
+        # 1 step = 0.003125 mm
+        # 1 step = 0.003125 mm * 0.175 ml/mm = 3.125 µL per step
+        self.MM_PER_STEP = 0.003125
+        self.ML_PER_MM = 0.175
+        self.UL_PER_STEP = 0.546875
         self.MAX_TRAVEL_MM = 40.0
         
         # Serial connection
