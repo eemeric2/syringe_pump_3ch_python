@@ -1,0 +1,11 @@
+[2026-12-07 13:02:49] Not connected to Arduino
+[2026-12-07 13:02:52] Connected to COM1 at 115200 baud
+[2026-12-07 13:02:55] Pump 1: Synced unit size to 50.000 uL
+[2026-12-07 13:02:55] Pump 2: Synced unit size to 50.000 uL
+[2026-12-07 13:02:55] Pump 3: Synced unit size to 50.000 uL
+[2026-12-07 13:02:57] Operator confirmed pump positions match GUI
+[2026-12-07 13:02:59] Manual reward command sent for Pump 1
+[2026-12-07 13:03:06] Manual reward command sent for Pump 2
+[2026-12-07 13:03:07] Manual reward command sent for Pump 3
+[2026-12-07 13:17:37] Disconnected
+

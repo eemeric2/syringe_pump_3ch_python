@@ -19,14 +19,14 @@ class PumpMonitorGUI:
         self.root.title("Arduino Pump Monitor")
 
         # Get screen dimensions
-        screen_width = self.root.winfo_screenwidth()
-        screen_height = self.root.winfo_screenheight()
-        self.screen_width = screen_width
-        self.screen_height = screen_height
+        screen_width = 1000 # self.root.winfo_screenwidth()
+        screen_height = 700 # self.root.winfo_screenheight()
+        self.screen_width =  screen_width
+        self.screen_height =  screen_height
 
         # Decide on HEIGHT, not width
         self.compact = screen_height < 800
-
+        print(f"Compact mode: {self.compact}, screen_width: {screen_width}, screen_height: {screen_height}")  
         if self.compact:
             self.font_large = ("Arial", 10, "bold")
             self.font_normal = ("Arial", 9)
@@ -40,8 +40,8 @@ class PumpMonitorGUI:
             tkfont.nametofont("TkDefaultFont").configure(size=9)
 
             # Fullscreen reclaims the title bar and taskbar space
-            self.root.attributes("-fullscreen", True)
-            self.root.bind("<Escape>", lambda e: self.root.attributes("-fullscreen", False))
+            # self.root.attributes("-fullscreen", True)
+            # self.root.bind("<Escape>", lambda e: self.root.attributes("-fullscreen", False))
         else:
             self.font_large = ("Arial", 14, "bold")
             self.font_normal = ("Arial", 11)
@@ -83,7 +83,7 @@ class PumpMonitorGUI:
                 "position_mm": 0.0,
                 "direction": 1
             }
-        self.desired_ul_history[pump_num] = []  # ADD THIS - list of (timestamp, value) tuples
+            self.desired_ul_history[pump_num] = []  # ADD THIS - list of (timestamp, value) tuples
         self.total_triggers = 0
         
         
@@ -163,10 +163,6 @@ class PumpMonitorGUI:
         self.simulate_btn = ttk.Button(conn_frame, text="Simulate Input: OFF", command=self.toggle_simulation)
         self.simulate_btn.grid(row=0, column=7, padx=5)
 
-        # Manual control frame
-        control_frame = ttk.LabelFrame(left_frame, text="Manual Control", padding=10)
-        control_frame.pack(fill="x", padx=10, pady=5) 
-
         # Pin display frame
         # pin_frame = ttk.LabelFrame(self.root, text="Pin Status", padding=10)
         # pin_frame.grid(row=1, column=0, columnspan=2, sticky=(tk.W, tk.E), padx=10, pady=5)
@@ -196,14 +192,9 @@ class PumpMonitorGUI:
         self.trigger_count_label.grid(row=1, column=3, sticky=tk.W, padx=5)
         
         # Statistics frame
-        # Statistics frame with responsive height
-        stats_height = max(15, int(self.screen_height / 80))
-        # stats_frame = ttk.LabelFrame(self.root, text="Pump Statistics", padding=10)
-        # stats_frame.grid(row=2, column=0, columnspan=2, sticky=(tk.W, tk.E, tk.N, tk.S), padx=10, pady=5)
         stats_frame = ttk.LabelFrame(left_frame, text="Pump Statistics", padding=10)
-        stats_frame.pack(fill="both", expand=True, padx=10, pady=5)
+        stats_frame.pack(fill="x", padx=10, pady=5)
 
-        # Scale pump stat labels with responsive font
         headers = ["Pump", "Triggers", "Total Units", "Desired µL", "Delivered µL", "Total µL"]
         for col, header in enumerate(headers):
             ttk.Label(stats_frame, text=header, font=self.font_large).grid(row=0, column=col, padx=5, pady=5)
@@ -211,64 +202,100 @@ class PumpMonitorGUI:
         self.stats_labels = {}
         for i, pump_num in enumerate([1, 2, 3], start=1):
             pump_color = {1: "blue", 2: "green", 3: "purple"}[pump_num]
-            
-            ttk.Label(stats_frame, text=f"Pump {pump_num}", foreground=pump_color, font=self.font_large).grid(row=i, column=0, padx=5, pady=2)
-            
+
+            ttk.Label(
+                stats_frame,
+                text=f"Pump {pump_num}",
+                foreground=pump_color,
+                font=self.font_large
+            ).grid(row=i, column=0, padx=5, pady=2)
+
             triggers_label = ttk.Label(stats_frame, text="0", font=self.font_normal)
             triggers_label.grid(row=i, column=1, padx=5, pady=2)
-            
+
             units_label = ttk.Label(stats_frame, text="0", font=self.font_normal)
             units_label.grid(row=i, column=2, padx=5, pady=2)
-            
-            desired_entry = ttk.Entry(stats_frame, textvariable=self.pump_stats[pump_num]["desired_unit_size"], width=10, font=self.font_normal)
+
+            desired_entry = ttk.Entry(
+                stats_frame,
+                textvariable=self.pump_stats[pump_num]["desired_unit_size"],
+                width=10,
+                font=self.font_normal
+            )
             desired_entry.grid(row=i, column=3, padx=5, pady=2)
-            desired_entry.bind('<Return>', lambda e, p=pump_num: self.update_desired_size(p))
-            desired_entry.bind('<FocusIn>', lambda e: e.widget.select_range(0, tk.END))
-            
-            delivered_label = ttk.Label(stats_frame, textvariable=self.pump_stats[pump_num]["delivered_unit_size"], font=self.font_normal)
+            desired_entry.bind("<Return>", lambda e, p=pump_num: self.update_desired_size(p))
+            desired_entry.bind("<FocusIn>", lambda e: e.widget.select_range(0, tk.END))
+
+            delivered_label = ttk.Label(
+                stats_frame,
+                textvariable=self.pump_stats[pump_num]["delivered_unit_size"],
+                font=self.font_normal
+            )
             delivered_label.grid(row=i, column=4, padx=5, pady=2)
-            
-            total_label = ttk.Label(stats_frame, textvariable=self.pump_stats[pump_num]["total_delivered"], font=self.font_normal)
+
+            total_label = ttk.Label(
+                stats_frame,
+                textvariable=self.pump_stats[pump_num]["total_delivered"],
+                font=self.font_normal
+            )
             total_label.grid(row=i, column=5, padx=5, pady=2)
-            
+
             self.stats_labels[pump_num] = {
                 "triggers": triggers_label,
                 "units": units_label
             }
 
-        control_frame = ttk.LabelFrame(self.root, text="Manual Control", padding=10)
-        control_frame.pack(fill="x", padx=10, pady=5)
 
-        # Manual reward buttons for each pump
+        # Manual reward buttons
+        manual_frame = ttk.LabelFrame(left_frame, text="Manual Control", padding=10)
+        manual_frame.pack(fill="x", padx=10, pady=5)
+
         for pump_num in [1, 2, 3]:
             ttk.Button(
-                control_frame,
+                manual_frame,
                 text=f"Reward Pump {pump_num}",
                 command=lambda p=pump_num: self.manual_reward(p)
             ).pack(side="left", padx=5)
-        
+
+
         # Position frame
-        position_frame = ttk.LabelFrame(self.root, text="Plunger Positions", padding=10)
+        position_frame = ttk.LabelFrame(left_frame, text="Plunger Positions", padding=10)
         position_frame.pack(fill="x", padx=10, pady=5)
-        
+
         self.position_labels = {}
         self.position_bars = {}
-        
+
         for i, pump_num in enumerate([1, 2, 3]):
             pump_color = {1: "blue", 2: "green", 3: "purple"}[pump_num]
-            
-            ttk.Label(position_frame, text=f"Pump {pump_num}:", foreground=pump_color, font=self.font_large).grid(row=i, column=0, sticky=tk.W, padx=5, pady=5)
-            
-            pos_label = ttk.Label(position_frame, text="0.00 mm (Forward)", font=("Arial", 9))
+
+            ttk.Label(
+                position_frame,
+                text=f"Pump {pump_num}:",
+                foreground=pump_color,
+                font=self.font_large
+            ).grid(row=i, column=0, sticky=tk.W, padx=5, pady=5)
+
+            pos_label = ttk.Label(position_frame, text="0.00 mm (Forward)", font=self.font_small)
             pos_label.grid(row=i, column=1, sticky=tk.W, padx=10)
+
             self.position_labels[pump_num] = pos_label
-            
-            progress = ttk.Progressbar(position_frame, length=300, mode='determinate', maximum=self.MAX_TRAVEL_MM)
+
+            progress = ttk.Progressbar(
+                position_frame,
+                length=self.bar_length,
+                mode="determinate",
+                maximum=self.MAX_TRAVEL_MM
+            )
             progress.grid(row=i, column=2, padx=10)
+
             self.position_bars[pump_num] = progress
-            
-            ttk.Button(position_frame, text="Set Position", command=lambda p=pump_num: self.set_position_dialog(p)).grid(row=i, column=3, padx=5)
-        
+
+            ttk.Button(
+                position_frame,
+                text="Set Position",
+                command=lambda p=pump_num: self.set_position_dialog(p)
+            ).grid(row=i, column=3, padx=5)
+
         self.update_position_displays()
         
         # Activity log with responsive height
@@ -280,22 +307,14 @@ class PumpMonitorGUI:
         # Scale log height based on screen
         log_height = max(8, int(self.screen_height / 100))
         
-        # self.log_text = scrolledtext.ScrolledText(
-        #     log_frame, 
-        #     height=log_height, 
-        #     width=100, 
-        #     state='disabled',
-        #     font=self.font_normal
-        # ) 
-        # self.log_text.pack(fill=tk.BOTH, expand=True)
-
         self.log_text = scrolledtext.ScrolledText(
-            log_frame, 
-            height=30, 
-            width=40, 
-            state='disabled',
+            log_frame,
+            height=self.log_height,
+            width=self.log_width,
+            state="disabled",
             font=self.font_normal
         )
+
         self.log_text.pack(fill="both", expand=True)
         
         # Configure text tags for colors
