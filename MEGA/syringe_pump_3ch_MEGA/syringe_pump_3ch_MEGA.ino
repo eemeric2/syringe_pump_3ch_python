@@ -174,7 +174,7 @@ void setup() {
     pinMode(STEPPER_PINS[pump][1], OUTPUT); // Step
     pinMode(STEPPER_PINS[pump][2], OUTPUT); // Direction
     digitalWrite(STEPPER_PINS[pump][0], HIGH); // Disable driver by default (HIGH = disabled)
-    digitalWrite(STEPPER_PINS[pump][1], HIGH); // Step triggered by falling edge logic so initialize to HIGH
+    digitalWrite(STEPPER_PINS[pump][1], LOW); // TRY RISING EDGE. Step triggered by falling edge logic so initialize to HIGH
   }
   
   // Initialize pump states
@@ -440,9 +440,9 @@ void DeliverReward(int pumpIndex, int units) {
 
   // Send step pulses
   for (int i = 0; i < pulsesToDeliver; i++) {
-    digitalWrite(STEPPER_PINS[pumpIndex][1], LOW);
+    digitalWrite(STEPPER_PINS[pumpIndex][1],HIGH); //TRY RISING EDGE
     delayMicroseconds(STEP_PULSE_WIDTH);
-    digitalWrite(STEPPER_PINS[pumpIndex][1], HIGH);
+    digitalWrite(STEPPER_PINS[pumpIndex][1], LOW);
     delayMicroseconds(INTER_PULSE_INTERVAL);
   }
   
@@ -505,9 +505,9 @@ void TranslateFunc(int pumpIndex, float distanceMM) {
   // Send step pulses (ACTIVE LOW - falling edge)
   digitalWrite(LED_PIN, HIGH);
   for (int i = 0; i < pulsesToDeliver; i++) {
-    digitalWrite(STEPPER_PINS[pumpIndex][1], LOW); // Falling edge = step
+    digitalWrite(STEPPER_PINS[pumpIndex][1], HIGH); // TRY RISING EDGE// Falling edge = step
     delayMicroseconds(STEP_PULSE_WIDTH);
-    digitalWrite(STEPPER_PINS[pumpIndex][1], HIGH); // Return to idle
+    digitalWrite(STEPPER_PINS[pumpIndex][1], LOW); // Return to idle
     delayMicroseconds(INTER_PULSE_INTERVAL);
   }
   digitalWrite(LED_PIN, LOW);
