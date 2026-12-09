@@ -420,7 +420,7 @@ void DeliverReward(int pumpIndex, int units) {
   
   // Enable motor
   digitalWrite(STEPPER_PINS[pumpIndex][0], LOW);
-  delay(10);
+  delay(395);
   
   // Set direction
   if (pump.directionFlag == false) {
@@ -428,7 +428,8 @@ void DeliverReward(int pumpIndex, int units) {
   } else {
     digitalWrite(STEPPER_PINS[pumpIndex][2], LOW); // Reverse
   }
-  
+  delay(5);
+
   // Record time just before first step
   firstStepTime = micros();
   unsigned long latency_us = firstStepTime - lastTriggerTime;
@@ -490,7 +491,7 @@ void TranslateFunc(int pumpIndex, float distanceMM) {
   
   // Enable motor
   digitalWrite(STEPPER_PINS[pumpIndex][0], LOW);
-  delay(25);
+  delay(395);
   
   // Set direction
   if (actualDistance >= 0) {
@@ -500,7 +501,7 @@ void TranslateFunc(int pumpIndex, float distanceMM) {
     digitalWrite(STEPPER_PINS[pumpIndex][2], LOW); // Reverse
     pump.directionFlag = true;
   }
-  
+  delay(5)
   // Send step pulses (ACTIVE LOW - falling edge)
   digitalWrite(LED_PIN, HIGH);
   for (int i = 0; i < pulsesToDeliver; i++) {

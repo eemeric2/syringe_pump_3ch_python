@@ -591,7 +591,7 @@ class PumpMonitorGUI:
     def schedule_simulation(self):
         if self.simulation_enabled:
             self.generate_simulated_trigger()
-            self.simulation_timer = self.root.after(2000, self.schedule_simulation)
+            self.simulation_timer = self.root.after(5000, self.schedule_simulation)
 
     def send_trigger_to_arduino(self, pump_num, magnitude):
         """Send a manual trigger command to Arduino"""
@@ -620,8 +620,8 @@ class PumpMonitorGUI:
         pump_num = random.randint(1, 3)
         magnitude = random.randint(1, 16)
 
-        # pump_num = 1
-        # magnitude = 1
+        pump_num = 1
+        magnitude = 10
 
         pump_encoding = {1: '01', 2: '10', 3: '11'}
         pump_bits = pump_encoding[pump_num]
