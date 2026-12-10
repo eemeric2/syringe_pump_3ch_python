@@ -40,8 +40,8 @@ class PumpMonitorGUI:
             tkfont.nametofont("TkDefaultFont").configure(size=9)
 
             # Fullscreen reclaims the title bar and taskbar space
-            # self.root.attributes("-fullscreen", True)
-            # self.root.bind("<Escape>", lambda e: self.root.attributes("-fullscreen", False))
+            self.root.attributes("-fullscreen", True)
+            self.root.bind("<Escape>", lambda e: self.root.attributes("-fullscreen", False))
         else:
             self.font_large = ("Arial", 14, "bold")
             self.font_normal = ("Arial", 11)

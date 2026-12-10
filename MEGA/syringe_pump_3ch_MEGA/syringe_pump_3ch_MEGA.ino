@@ -408,13 +408,13 @@ void DeliverReward(int pumpIndex, int units) {
     newPosition = pump.currentPosition + distanceMM;
     if (newPosition > TOTAL_TRAVEL_MM) {
       pump.directionFlag = true; // Reverse
-      newPosition = TOTAL_TRAVEL_MM - distanceMM;
+      newPosition = pump.currentPosition - distanceMM;
     }
   } else { // Going reverse
     newPosition = pump.currentPosition - distanceMM;
     if (newPosition < 0) {
       pump.directionFlag = false; // Forward
-      newPosition = 0 + distanceMM;
+      newPosition = pump.currentPosition + distanceMM;
     }
   }
   
@@ -501,7 +501,7 @@ void TranslateFunc(int pumpIndex, float distanceMM) {
     digitalWrite(STEPPER_PINS[pumpIndex][2], LOW); // Reverse
     pump.directionFlag = true;
   }
-  delay(5)
+  delay(5);
   // Send step pulses (ACTIVE LOW - falling edge)
   digitalWrite(LED_PIN, HIGH);
   for (int i = 0; i < pulsesToDeliver; i++) {
